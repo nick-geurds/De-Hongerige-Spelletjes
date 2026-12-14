@@ -22,7 +22,6 @@ public class SinWaveAnimation : MonoBehaviour
     public void Update()
     {
         if (!shouldAnimate) return;
-        Debug.Log("pass trough");
         WalkAnimation();
         Wobble();
     }

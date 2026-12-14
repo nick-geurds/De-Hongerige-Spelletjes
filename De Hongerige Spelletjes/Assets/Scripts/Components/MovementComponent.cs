@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class MovementComponent : MonoBehaviour
+public class MovementComponent : MonoBehaviour, ICharacterSetup
 {
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private Vector2 nextPosInterval = new Vector2(0.5f, 1.2f); // min en max
@@ -18,11 +18,17 @@ public class MovementComponent : MonoBehaviour
 
     public UnityEvent<bool> startedMoving;
 
+
     private void Start()
     {
         wanderingArea = CharacterManager.instance.wanderingArea;
         minX = (wanderingArea.size.x / 2) - wanderingArea.transform.position.x;
         maxY = (wanderingArea.size.y / 2) + wanderingArea.transform.position.y;
+    }
+
+    public void Setup(CharacterStats stats)
+    {
+        moveSpeed = stats.moveSpeed;
     }
 
     public Vector2 NextPosition()
@@ -37,23 +43,19 @@ public class MovementComponent : MonoBehaviour
     {
         if (!isMoving && !isChasing)
         {
-            float treshold = Random.Range(0f, 1f);
-
-            if (treshold < 0.2f)
-            {
-                Debug.Log("TARGET SET");
-                coroutine = StartCoroutine(SetTarget());
-                return;
-            }
-
             coroutine =  StartCoroutine(Wander());
         }
     }
 
-    IEnumerator SetTarget()
+    public void SetTarget(CharacterBase target)
     {
-        CharacterBase target = CharacterManager.instance.GetRandomActivePlayer();
+        StopAllCoroutines();
+        coroutine = StartCoroutine(MoveToTarget(target));
+    }
 
+    IEnumerator MoveToTarget(CharacterBase target)
+    {
+        Debug.Log("move to target called");
         isChasing = true;
         startedMoving?.Invoke(true);
 
