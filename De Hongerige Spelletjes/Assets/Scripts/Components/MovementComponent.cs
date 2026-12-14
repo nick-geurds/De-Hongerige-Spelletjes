@@ -66,17 +66,14 @@ public class MovementComponent : MonoBehaviour
 
     IEnumerator Wander()
     {
-        Debug.Log("started wandering");
         isMoving = true;
         startedMoving?.Invoke(true);
 
 
         Vector2 newPos = NextPosition();
-        Debug.Log("new pos : " + newPos);
 
         while(Mathf.Abs(Vector3.Distance(transform.position, newPos)) > 0.01f)
         {
-            Debug.Log("distance ; " + Mathf.Abs(Vector3.Distance(transform.position, newPos)));
             transform.position = Vector3.MoveTowards(transform.position, newPos, moveSpeed * Time.deltaTime);
             yield return null;
         }
