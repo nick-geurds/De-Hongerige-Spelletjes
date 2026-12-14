@@ -1,15 +1,16 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class HealthComponent : MonoBehaviour
+public class HealthComponent : MonoBehaviour, ICharacterSetup
 {
-    public float maxHealth;
-    public float currentHealth;
+    private float maxHealth;
+    private float currentHealth;
 
     public UnityEvent onDeath;
 
-    private void Start()
+    public void Setup(CharacterStats stats)
     {
+        maxHealth = stats.maxHealth;
         currentHealth = maxHealth;
     }
 
