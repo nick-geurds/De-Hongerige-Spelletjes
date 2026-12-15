@@ -30,6 +30,17 @@ public class CharacterManager : MonoBehaviour
         minX = (wanderingArea.size.x / 2) - wanderingArea.transform.position.x;
         maxY = (wanderingArea.size.y / 2) + wanderingArea.transform.position.y;
 
+        if(GameManager.instance.chosenCharacterStat != null)
+        {
+            CharacterBase character = Instantiate(characterPrefab, Vector2.zero, Quaternion.identity).GetComponent<CharacterBase>();
+            if (character != null)
+            {
+                character.stats = GameManager.instance.chosenCharacterStat;
+                Debug.Log("Chosen character spawned on : " + character.transform.position);
+                GameManager.instance.playerChar = character;
+            }
+        }
+
         for (int i = 0; i < playerAmount; i++)
         {
             float randomX = Random.Range(-minX, minX);
