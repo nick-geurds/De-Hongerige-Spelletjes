@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fabfb22b5a49b1545a10ef6a73f717de, type: 3}
   m_Name: BasicCharacter
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
+  charSprite: {fileID: 21300000, guid: 3c47a8af795448a41a511870e982a9e0, type: 3}
   maxHealth: 10
   moveSpeed: 1
   targetingThreshold: 0.05
