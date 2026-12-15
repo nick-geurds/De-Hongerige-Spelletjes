@@ -1,17 +1,13 @@
 using UnityEngine;
+using UnityEditor.SceneManagement;
 
 
 public class DaggerUpgradeScript : MonoBehaviour
 {
-
-    void Start()
+    public void DaggerUpgrade()
     {
-        
+        print("Dagger Upgrade");
     }
 
-  
-    void Update()
-    {
-        
-    }
+
 }
